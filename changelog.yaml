@@ -78,3 +78,24 @@ databaseChangeLog:
         - dropColumn:
             tableName: weather_data
             columnName: cloud
+  - changeSet:
+      id: 3
+      author: student
+      changes:
+        - addColumn:
+            tableName: precipitation_data
+            columns:
+              - column:
+                  name: should_go_outside
+                  type: boolean
+        - sql:
+            sql: >
+              UPDATE precipitation_data 
+              SET should_go_outside = CASE 
+                WHEN precip_mm > 2.0 OR humidity > 95 THEN FALSE 
+                ELSE TRUE 
+              END;
+        - addNotNullConstraint:
+            tableName: precipitation_data
+            columnName: should_go_outside
+            columnDataType: boolean
