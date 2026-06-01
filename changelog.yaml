@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: student
+      changes:
+        - createTable:
+            tableName: weather_data
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: country
+                  type: varchar(255)
+              - column:
+                  name: last_updated
+                  type: date
+              - column:
+                  name: wind_degree
+                  type: int
+              - column:
+                  name: wind_kph
+                  type: float
+              - column:
+                  name: wind_direction
+                  type: varchar(50)
+              - column:
+                  name: precip_mm
+                  type: float
+              - column:
+                  name: humidity
+                  type: int
+              - column:
+                  name: cloud
+                  type: int
