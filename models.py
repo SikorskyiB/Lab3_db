@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, Date, ForeignKey
+from sqlalchemy import Column, Integer, String, Float, Date, ForeignKey, Boolean
 from sqlalchemy.orm import declarative_base, relationship
 
 Base = declarative_base()
@@ -23,5 +23,6 @@ class PrecipitationData(Base):
     precip_mm = Column(Float)
     humidity = Column(Integer)
     cloud = Column(Integer)
+    should_go_outside = Column(Boolean)
     
     weather = relationship("WeatherData", back_populates="precipitation")
