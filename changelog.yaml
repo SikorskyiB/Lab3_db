@@ -36,3 +36,45 @@ databaseChangeLog:
               - column:
                   name: cloud
                   type: int
+
+  - changeSet:
+      id: 2
+      author: student
+      changes:
+        - createTable:
+            tableName: precipitation_data
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: weather_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_weather_precip
+                    references: weather_data(id)
+              - column:
+                  name: precip_mm
+                  type: float
+              - column:
+                  name: humidity
+                  type: int
+              - column:
+                  name: cloud
+                  type: int
+        - sql:
+            sql: >
+              INSERT INTO precipitation_data (weather_id, precip_mm, humidity, cloud)
+              SELECT id, precip_mm, humidity, cloud FROM weather_data;
+        - dropColumn:
+            tableName: weather_data
+            columnName: precip_mm
+        - dropColumn:
+            tableName: weather_data
+            columnName: humidity
+        - dropColumn:
+            tableName: weather_data
+            columnName: cloud
